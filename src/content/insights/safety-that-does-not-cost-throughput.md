@@ -53,7 +53,7 @@ The specification runs long because the limit is not one number. It changes with
 
 ## Where the throughput goes
 
-A robot that cannot work out which limit applies right now, and hold to it in time, has one safe option. It takes the strictest limit it might meet and holds that everywhere.
+A robot that cannot hold the limit that applies right now, in time, has one safe option. It takes the strictest limit it might meet and holds that everywhere.
 
 A humanoid crossing an empty warehouse aisle is held to the same number as one working beside a person at a bench. It brakes as if every road were ice.
 
@@ -65,17 +65,17 @@ Wherever the limit that actually applies is less strict, the robot does less tha
 
 A safety margin covers what cannot be known exactly: measurement error, model error, wear. Engineers size it to the uncertainty, and it stays.
 
-The gap has a different cause. Nothing is wrong with the limits. The robot is held to a stricter limit than the moment requires because it cannot tell, in time, which limit applies.
+The gap has a different cause. Nothing is wrong with the limits. The robot is held to a stricter limit than the moment requires because it cannot hold the limit that applies in time.
 
 ## What closing the gap takes
 
-Two things have to happen together. One is working out what the limits allow in the situation the robot is in now. The other is bounding the motion inside it before that situation changes.
+The limits for each situation are declared by the company deploying the robot. Closing the gap means bounding the motion inside the limit that applies now, before the situation changes.
 
-Neither is enough alone. Knowing the limit but acting late can mean crossing it. Acting in time on the wrong limit means holding precisely to the wrong one.
+Acting late can mean crossing the limit.
 
-Both have to happen continuously, faster than the situation changes. No human operator could keep up, and a number chosen in advance cannot follow a situation it never sees. What the safety software can hold also depends on what it can measure: the slower or coarser the measurement, the more margin it has to keep.
+Bounding has to happen continuously, faster than the situation changes. No human operator could keep up, and a number chosen in advance cannot follow a situation it never sees. What the safety software can hold also depends on what it can measure: the slower or coarser the measurement, the more margin it has to keep.
 
-Here the analogy with anti-lock brakes stops. They find the edge of grip by going just past it and backing off. A limit that protects a person is not one to find by crossing it, so the robot has to know what applies before its motion gets there.
+Here the analogy with anti-lock brakes stops. They find the edge of grip by going just past it and backing off. A limit that protects a person is not one to find by crossing it, so the limit is declared in advance and held before the motion gets there.
 
 ## Keeping the AI in control
 
