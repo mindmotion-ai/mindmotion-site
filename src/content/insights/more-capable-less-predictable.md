@@ -107,10 +107,10 @@ The AI cannot anchor a lasting safety claim, because the AI is the thing being u
 
 Something else has to hold.
 
-What is needed is a layer of runtime safety software that measures, records, and bounds what the robot does, regardless of what the AI decides or how it evolves.
+What is needed is runtime safety software that measures, records, and bounds what the robot does, regardless of what the AI decides or how it evolves.
 
-A layer that sits between the AI's decisions and the robot's motion, structurally separate from both, providing the independent safety function neither alone can provide.
+The safety software sits between the AI's decisions and the robot's motion, structurally separate from both, providing the independent safety function neither alone can provide.
 
 In 1961, safety was a fence the arm could not reach past.
 
-The robots now moving into warehouses, corridors and operating rooms carry no fence with them. The layer is what takes its place: it travels with the robot, and it holds while the AI keeps changing.
+The robots now moving into warehouses, corridors and operating rooms carry no fence with them. The safety software is what takes its place: it travels with the robot, and it holds while the AI keeps changing.
