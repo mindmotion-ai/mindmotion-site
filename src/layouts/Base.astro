@@ -56,8 +56,13 @@ const organizationJsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* A page kept out of search results names no canonical address: the
+         two signals conflict, and the 404 page's address does not exist. */}
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalURL} />
+    )}
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
@@ -90,9 +95,6 @@ const organizationJsonLd = {
         set:html={JSON.stringify(organizationJsonLd)}
       />
     )}
-
-    <!-- LinkedIn site verification: not currently available in admin. Add when LinkedIn surfaces the option. -->
-    <!-- Web analytics: no tool wired for launch. Add when chosen. -->
 
     <noscript>
       <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
