@@ -57,7 +57,7 @@ export const ASSETS = {
   // Drawing after the hero: wide for tablet and desktop, tall for phones.
   heroDrawing: {
     wide: { src: '/brakes-less.webp', width: 1480, height: 629 },
-    narrow: { src: '/brakes-less-mobile-2.webp', width: 850, height: 1360 },
+    narrow: { src: '/brakes-less-mobile-3.webp', width: 850, height: 1360 },
     alt: 'Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter.',
   },
   // Square raster logo named as the publisher in Insights post JSON-LD.
