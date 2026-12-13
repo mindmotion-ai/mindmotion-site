@@ -54,6 +54,12 @@ export const ASSETS = {
     narrow: { src: '/execution-boundary-mobile.webp', width: 1200, height: 1500 },
     alt: "The AI's decision flows through the execution boundary and emerges as motion at the robot",
   },
+  // Drawing after the hero: wide for tablet and desktop, tall for phones.
+  heroDrawing: {
+    wide: { src: '/brakes-less.webp', width: 1480, height: 629 },
+    narrow: { src: '/brakes-less-mobile.webp', width: 800, height: 1280 },
+    alt: 'Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter.',
+  },
   // Square raster logo named as the publisher in Insights post JSON-LD.
   // Raster because search engines do not accept SVG there.
   publisherLogo: {

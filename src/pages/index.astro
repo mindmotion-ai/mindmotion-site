@@ -41,6 +41,27 @@ const whyNowPost = sectionPost(SECTION_POSTS.whyNow);
   <main id="main">
     <Hero />
 
+    <!-- The headline's metaphor, met on the first scroll: the spacer starts it just below the first screen; it fades in like the sections. -->
+    <div class="reveal page-gutter pb-[128px]">
+      <div class="min-h-[calc(25vh_-_52px)] md:min-h-[calc(25vh_-_102px)]" aria-hidden="true"></div>
+      <picture class="block w-[270px] min-[360px]:w-[340px] sm:w-[640px] lg:w-[880px] xl:w-[1040px] max-w-full mx-auto">
+        <source
+          media="(max-width: 639px)"
+          srcset={ASSETS.heroDrawing.narrow.src}
+          width={ASSETS.heroDrawing.narrow.width}
+          height={ASSETS.heroDrawing.narrow.height}
+        />
+        <img
+          src={ASSETS.heroDrawing.wide.src}
+          alt={ASSETS.heroDrawing.alt}
+          width={ASSETS.heroDrawing.wide.width}
+          height={ASSETS.heroDrawing.wide.height}
+          decoding="async"
+          class="w-full h-auto"
+        />
+      </picture>
+    </div>
+
     <Section id="problem" heading="The problem" variant="tinted">
       <p>
         Humanoids, cobots, and autonomous robots are leaving industrial cages
