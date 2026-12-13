@@ -74,7 +74,7 @@ const whyNowPost = sectionPost(SECTION_POSTS.whyNow);
       {problemPost && <PostLink post={problemPost} />}
     </Section>
 
-    <Section id="what-we-do" heading="What we do" class="!pb-8 md:!pb-12">
+    <Section id="what-we-do" heading="What we do">
       <p>
         We are building runtime safety software for AI-driven robots. The
         software sits at the execution boundary between the brain and the
@@ -83,27 +83,6 @@ const whyNowPost = sectionPost(SECTION_POSTS.whyNow);
         evolves.
       </p>
       {whatWeDoPost && <PostLink post={whatWeDoPost} />}
-      <div class="page-bleed mt-6 md:mt-8 mb-0">
-        <picture>
-          <!-- 4:5 portrait, brand-accent strokes on transparent bg, for phones. -->
-          <source
-            media="(max-width: 639px)"
-            srcset={ASSETS.boundaryFigure.narrow.src}
-            width={ASSETS.boundaryFigure.narrow.width}
-            height={ASSETS.boundaryFigure.narrow.height}
-          />
-          <!-- Default: 16:9 landscape, sized for tablet + desktop. -->
-          <img
-            src={ASSETS.boundaryFigure.wide.src}
-            alt={ASSETS.boundaryFigure.alt}
-            width={ASSETS.boundaryFigure.wide.width}
-            height={ASSETS.boundaryFigure.wide.height}
-            loading="lazy"
-            decoding="async"
-            class="w-full h-auto"
-          />
-        </picture>
-      </div>
     </Section>
 
     <Section id="how-it-works" heading="How it works" variant="tinted">
