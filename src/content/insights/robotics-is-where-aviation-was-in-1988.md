@@ -4,6 +4,10 @@ description: "Aviation, automotive, and computing each reached a moment when exe
 date: 2026-05-20
 draft: false
 order: 4
+hero:
+  wide: { src: "/flown-to-limits.webp", width: 1480, height: 629 }
+  narrow: { src: "/flown-to-limits.webp", width: 1480, height: 629 }
+  alt: "Two airliners take off from the same point toward a hill. One climbs steeply, at the edge of what the aircraft allows, well above the hill. The other climbs at a shallower angle and only just clears it. Label: Flown to its limits."
 tags:
   - why-now
   - precedent
