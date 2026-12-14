@@ -45,14 +45,20 @@ export const ASSETS = {
     height: 630,
   },
   // Homepage drawing after the hero: wide for tablet and desktop, tall for
-  // phones, served as lossless WebP. The PNG masters and the untouched
-  // originals live in the source repository under `visuals/`. width/height
-  // must match the actual files. A changed drawing takes a new file name, so
-  // browsers fetch it instead of a stored copy.
+  // phones. `src` is the still, shown until the animation plays, and only it
+  // with reduced motion or without scripts; `play` is the animation, swapped in
+  // when the visitor has scrolled down to the ground
+  // line of its lower row (Base.astro) and played once, ending on the still; a
+  // click plays it again. `ground` is that line's height in the file as a share
+  // of the file's height (the still's lowest ink row, 782 of 825 and 853 of 884). All lossless WebP; the
+  // PNG masters and the scene files live in the source repository under
+  // `visuals/`. width/height must match the files (still and animation are the
+  // same size). A changed drawing takes a new file name, so browsers fetch it
+  // instead of a stored copy.
   heroDrawing: {
-    wide: { src: '/brakes-less.webp', width: 1480, height: 629 },
-    narrow: { src: '/brakes-less-mobile-5.webp', width: 850, height: 1360 },
-    alt: 'Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter.',
+    wide: { src: '/humanoid-solid.webp', play: '/humanoid-solid-play.webp', ground: 0.948, width: 1100, height: 825 },
+    narrow: { src: '/humanoid-solid-mobile.webp', play: '/humanoid-solid-mobile-play.webp', ground: 0.965, width: 680, height: 884 },
+    alt: 'Two humanoid robots carry boxes toward a worker, one above the other. At the same point, the safety system of each robot trips. The top robot locks, falls toward the worker and drops its box, and the worker steps back. The lower robot takes two braking steps and stands upright with its box, short of the worker. Label: Brakes less, stays upright.',
   },
   // Square raster logo named as the publisher in Insights post JSON-LD.
   // Raster because search engines do not accept SVG there.

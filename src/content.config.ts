@@ -12,6 +12,16 @@ const insights = defineCollection({
     draft: z.boolean().default(false),
     tags: z.array(z.string()).optional(),
     image: z.string().optional(),
+    // Optional drawing under the description: a wide file for tablets and
+    // desktops, a tall one for phones, both lossless WebP; alt describes it.
+    // Separate from `image`, which is the share card.
+    hero: z
+      .object({
+        wide: z.object({ src: z.string(), width: z.number(), height: z.number() }),
+        narrow: z.object({ src: z.string(), width: z.number(), height: z.number() }),
+        alt: z.string(),
+      })
+      .optional(),
     // Optional fixed position on the Insights page (1 = first). Posts
     // without it are listed after numbered posts, newest first.
     order: z.number().int().positive().optional(),

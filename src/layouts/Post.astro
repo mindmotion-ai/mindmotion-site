@@ -11,6 +11,11 @@ interface Props {
   author: string;
   readingTime: string;
   image?: string;
+  hero?: {
+    wide: { src: string; width: number; height: number };
+    narrow: { src: string; width: number; height: number };
+    alt: string;
+  };
   slug: string;
 }
 const {
@@ -20,6 +25,7 @@ const {
   author,
   readingTime,
   image,
+  hero,
   slug,
 } = Astro.props;
 
@@ -107,6 +113,27 @@ const breadcrumbJsonLd = {
             alt=""
             class="mt-8 md:mt-10 w-full h-auto rounded"
           />
+        )}
+        {/* Widths and the top margin in whole pixels, so the page below the drawing moves by whole pixels (a hero
+             drawing is 1480 x 629 wide, 17:40, and 850 x 1360 tall, 5:8, each width giving a whole height; the
+             spacing scale makes md:mt-10 67.5px). At most 720px wide, to keep it to the scale of the text. */}
+        {hero && (
+          <picture class="block mt-8 md:mt-[68px] w-[270px] min-[360px]:w-[340px] sm:w-[560px] md:w-[640px] lg:w-[720px] max-w-full mx-auto">
+            <source
+              media="(max-width: 639px)"
+              srcset={hero.narrow.src}
+              width={hero.narrow.width}
+              height={hero.narrow.height}
+            />
+            <img
+              src={hero.wide.src}
+              alt={hero.alt}
+              width={hero.wide.width}
+              height={hero.wide.height}
+              decoding="async"
+              class="w-full h-auto"
+            />
+          </picture>
         )}
         <hr class="mt-8 md:mt-10 mb-8 md:mb-10 border-t border-hairline" />
         <div class="post-body">

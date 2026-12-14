@@ -107,16 +107,63 @@ const organizationJsonLd = {
     <div class="scroll-progress" aria-hidden="true"></div>
     <slot />
     <script is:inline>
+      // A .reveal element fades in when it first comes into view. One that holds [data-play] images (the homepage
+      // drawing) also plays: it shows its still, and when the visitor has scrolled down to the ground line of its
+      // lower row (data-ground: that line's height as a share of the image's) the animation plays once from its
+      // start, ending on its label, the still. Then a click on the drawing plays it again. Each play is
+      // given a fresh copy of the animation, made from the file fetched once, so it always starts at its first
+      // frame. With reduced motion, or without scripts, the still files in src and srcset stay.
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const files = {};
+      const fetched = (url) => (files[url] = files[url] || fetch(url).then((r) => r.blob()));
+      function pick(el) {                                     // the element whose file the picture shows
+        const src = el.querySelector('source[data-play]');
+        return src && window.matchMedia(src.media).matches ? src : el.querySelector('img[data-play]');
+      }
+      function attr(p) { return p.tagName === 'SOURCE' ? 'srcset' : 'src'; }
+      function play(el) {
+        const p = pick(el);
+        fetched(p.dataset.play).then((blob) => {
+          const url = URL.createObjectURL(blob);
+          const old = p.dataset.copy;
+          p.dataset.copy = url;
+          p.setAttribute(attr(p), url);
+          if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
+        }, () => p.setAttribute(attr(p), p.dataset.play));
+      }
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
+        const shown = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+              shown.unobserve(entry.target);
             }
           });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        const steps = Array.from({ length: 101 }, (_, i) => i / 100);  // every 1 %, so the start is not late
+        const bar = document.querySelector('header.sticky');           // the menu bar stays at the top: what is
+        const under = bar ? bar.offsetHeight : 0;                      // under it is not in view
+        const first = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target.closest('.reveal');
+            const bottom = entry.rootBounds ? entry.rootBounds.bottom : window.innerHeight;
+            const r = entry.boundingClientRect;
+            if (entry.isIntersecting && r.top + Number(pick(el).dataset.ground) * r.height <= bottom) {
+              first.unobserve(entry.target);
+              play(el);
+            }
+          });
+        }, { threshold: steps, rootMargin: `-${under}px 0px 0px 0px` });
+        document.querySelectorAll('.reveal').forEach((el) => {
+          shown.observe(el);
+          if (!still && el.querySelector('[data-play]')) {
+            fetched(pick(el).dataset.play);                  // fetched now, so the first play starts at once
+            const img = el.querySelector('img[data-play]');
+            first.observe(img);                               // the image is watched, not its frame with its padding
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => play(el));
+          }
+        });
       } else {
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       }
