@@ -6,7 +6,7 @@ draft: false
 order: 3
 hero:
   wide: { src: "/brakes-less.webp", width: 1480, height: 629 }
-  narrow: { src: "/brakes-less-mobile-5.webp", width: 850, height: 1360 }
+  narrow: { src: "/brakes-less-mobile-6.webp", width: 850, height: 1190 }
   alt: "Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter."
 tags:
   - how-it-works
