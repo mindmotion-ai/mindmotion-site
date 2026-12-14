@@ -6,7 +6,7 @@ draft: false
 order: 4
 hero:
   wide: { src: "/time-axis.webp", width: 1480, height: 629 }
-  narrow: { src: "/time-axis-mobile.webp", width: 850, height: 1360 }
+  narrow: { src: "/time-axis-mobile-2.webp", width: 850, height: 1360 }
   alt: "A time axis with four marks: a processor chip at 1985, an airliner at 1988, a sedan at 2011, and a humanoid robot at Now."
 tags:
   - why-now

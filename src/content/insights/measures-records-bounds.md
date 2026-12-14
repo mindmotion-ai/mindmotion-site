@@ -5,9 +5,9 @@ date: 2026-05-20
 draft: false
 order: 2
 hero:
-  wide: { src: "/measures-records-bounds.webp", width: 1480, height: 629 }
-  narrow: { src: "/measures-records-bounds-mobile.webp", width: 850, height: 1360 }
-  alt: "Three small drawings in a row: a gauge labelled Measures; a wave between two lines, ticks along the lower one, flattened short of each line, labelled Records; and a humanoid robot side by side with a person, a dashed line between them, labelled Bounds."
+  wide: { src: "/measures-records-bounds-2.webp", width: 1480, height: 629 }
+  narrow: { src: "/measures-records-bounds-mobile-2.webp", width: 850, height: 1360 }
+  alt: "Three small drawings in a row: a gauge labelled Measures; a wave between two lines, ticks along the lower one, flattened short of each line, labelled Records; and the upper bodies of a humanoid robot and a person side by side, a dashed line between them, labelled Bounds."
 tags:
   - what-we-do
   - architecture
