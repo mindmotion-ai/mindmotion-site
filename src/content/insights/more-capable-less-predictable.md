@@ -4,6 +4,10 @@ description: "Why the capability and the unpredictability of AI-driven robots co
 date: 2026-05-20
 draft: false
 order: 1
+hero:
+  wide: { src: "/more-capable-less-predictable.webp", width: 1480, height: 629 }
+  narrow: { src: "/more-capable-less-predictable-mobile.webp", width: 850, height: 935 }
+  alt: "Two axes, Capable to the right and Predictable up. Three brains drawn with circuits, each larger than the one before, lie along a line that falls to the right: the more capable, the less predictable."
 tags:
   - the-problem
   - safety
