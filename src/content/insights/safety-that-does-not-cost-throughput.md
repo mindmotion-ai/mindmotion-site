@@ -4,6 +4,10 @@ description: "A robot loses throughput not to safety, but to decisions that cann
 date: 2026-09-17
 draft: false
 order: 3
+hero:
+  wide: { src: "/brakes-less.webp", width: 1480, height: 629 }
+  narrow: { src: "/brakes-less-mobile-5.webp", width: 850, height: 1360 }
+  alt: "Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter."
 tags:
   - how-it-works
   - throughput
@@ -21,7 +25,7 @@ Anti-lock brakes do that for the driver.
 
 They release pressure as a wheel starts to lock and reapply it, many times a second, holding each wheel near the edge of its grip.
 
-They never brake harder than the driver asks. They only ever brake less. Yet on most roads a car with anti-lock brakes stops shorter than one whose wheels lock, and the driver can steer while it happens. The car gains no grip. The driver gets all the grip that is there, at the moment it is there.
+They never brake harder than the driver asks. They only ever brake less. Yet on most roads a car with anti-lock brakes stops shorter than one whose wheels lock, and the driver can steer while it happens. A car that stops shorter can also go faster and still stop within the same distance. The car gains no grip. The driver gets all the grip that is there, at the moment it is there.
 
 An AI-driven robot working around people has the same problem, with limits in place of grip.
 
