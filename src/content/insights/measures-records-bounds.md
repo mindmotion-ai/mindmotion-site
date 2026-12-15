@@ -19,9 +19,11 @@ Warren, a chemist at the Aeronautical Research Laboratories in Melbourne, wrote 
 
 In 1960, Australia became the first country to require recorders of that kind in airliners.
 
-A recorder cannot prevent an accident. It can answer only one question: what happened. That alone was reason enough to require it.
+We know them as black boxes. They cannot prevent an accident. They can answer only one question: what happened. That alone was reason enough to require them.
 
 AI-driven robots working around people raise the same question, and one more with it: what bounds the motion while it is happening?
+
+Both answers have to hold when the robot gets a new brain.
 
 ## The runtime safety software
 
