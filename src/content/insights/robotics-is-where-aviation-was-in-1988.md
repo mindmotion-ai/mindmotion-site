@@ -3,7 +3,7 @@ title: "Robotics is where aviation was in 1988"
 description: "Aviation, automotive, and computing each reached a moment when execution had to be separated from decision-making. Robotics is there now."
 date: 2026-05-20
 draft: false
-order: 2
+order: 1
 hero:
   wide: { src: "/time-axis.webp", width: 1480, height: 629 }
   narrow: { src: "/time-axis-mobile-2.webp", width: 850, height: 1360 }

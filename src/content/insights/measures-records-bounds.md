@@ -3,7 +3,7 @@ title: "Safety that survives a new brain"
 description: "Why the software that measures, records, and bounds what a robot does has to stay separate from the AI, and what its record answers after an incident."
 date: 2026-05-20
 draft: false
-order: 5
+order: 4
 hero:
   wide: { src: "/measures-records-bounds-3.webp", width: 1480, height: 629 }
   narrow: { src: "/measures-records-bounds-mobile-3.webp", width: 850, height: 935 }
