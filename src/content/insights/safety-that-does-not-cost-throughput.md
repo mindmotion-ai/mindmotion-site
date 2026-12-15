@@ -3,7 +3,7 @@ title: "Safety that does not cost throughput"
 description: "A robot loses throughput not to safety, but to decisions that cannot keep up with physics."
 date: 2026-09-17
 draft: false
-order: 3
+order: 1
 hero:
   wide: { src: "/brakes-less.webp", width: 1480, height: 629 }
   narrow: { src: "/brakes-less-mobile-7.webp", width: 850, height: 1190 }
