@@ -1,13 +1,13 @@
 ---
-title: "Measures, records, bounds"
-description: "The three functions of runtime safety software, what the record proves after an incident, and why it must stay independent of the AI."
+title: "Safety that survives a new brain"
+description: "Why the software that measures, records, and bounds what a robot does has to stay separate from the AI, and what its record answers after an incident."
 date: 2026-05-20
 draft: false
 order: 5
 hero:
-  wide: { src: "/measures-records-bounds-2.webp", width: 1480, height: 629 }
-  narrow: { src: "/measures-records-bounds-mobile-2.webp", width: 850, height: 1360 }
-  alt: "Three small drawings in a row: a gauge labelled Measures; a wave between two lines, ticks along the lower one, flattened short of each line, labelled Records; and the upper bodies of a humanoid robot and a person side by side, a dashed line between them, labelled Bounds."
+  wide: { src: "/measures-records-bounds-3.webp", width: 1480, height: 629 }
+  narrow: { src: "/measures-records-bounds-mobile-3.webp", width: 850, height: 935 }
+  alt: "Three brains drawn with circuits, each larger than the one before, an upright dashed line, and on its other side a person facing them. Label: New AI, same bounds."
 tags:
   - what-we-do
   - architecture
