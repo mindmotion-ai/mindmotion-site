@@ -8,17 +8,21 @@ const insights = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
+    // A person's name is shown under the title as the byline; the default, the
+    // company, is not shown.
     author: z.string().default('MindMotion'),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).optional(),
     image: z.string().optional(),
     // Optional drawing under the description: a wide file for tablets and
     // desktops, a tall one for phones, both lossless WebP; alt describes it.
-    // Separate from `image`, which is the share card.
+    // Separate from `image`, which is the share card. With play (an animation
+    // that ends on the still) and ground (the share of the image's height at
+    // which it starts to play), it plays as the homepage drawing does.
     hero: z
       .object({
-        wide: z.object({ src: z.string(), width: z.number(), height: z.number() }),
-        narrow: z.object({ src: z.string(), width: z.number(), height: z.number() }),
+        wide: z.object({ src: z.string(), width: z.number(), height: z.number(), play: z.string().optional(), ground: z.number().optional() }),
+        narrow: z.object({ src: z.string(), width: z.number(), height: z.number(), play: z.string().optional(), ground: z.number().optional() }),
         alt: z.string(),
       })
       .optional(),

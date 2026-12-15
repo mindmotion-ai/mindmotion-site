@@ -12,8 +12,8 @@ interface Props {
   readingTime: string;
   image?: string;
   hero?: {
-    wide: { src: string; width: number; height: number };
-    narrow: { src: string; width: number; height: number };
+    wide: { src: string; width: number; height: number; play?: string; ground?: number };
+    narrow: { src: string; width: number; height: number; play?: string; ground?: number };
     alt: string;
   };
   slug: string;
@@ -41,7 +41,7 @@ const articleJsonLd = {
   description,
   datePublished: date.toISOString(),
   dateModified: date.toISOString(),
-  author: { '@type': 'Organization', name: author },
+  author: { '@type': author === 'MindMotion' ? 'Organization' : 'Person', name: author },
   publisher: {
     '@type': 'Organization',
     name: SITE.name,
@@ -101,6 +101,7 @@ const breadcrumbJsonLd = {
           {title}
         </h1>
         <p class="mt-4 text-base text-meta">
+          {author !== 'MindMotion' && <span>{author} &middot; </span>}
           <span>{formattedDate}</span>
           <span> &middot; {readingTime}</span>
         </p>
@@ -115,18 +116,23 @@ const breadcrumbJsonLd = {
           />
         )}
         {/* Widths and the top margin in whole pixels, so the page below the drawing moves by whole pixels (a hero
-             drawing is 1480 x 629 wide, 17:40, and 850 x 1360 tall, 5:8, each width giving a whole height; the
-             spacing scale makes md:mt-10 67.5px). At most 720px wide, to keep it to the scale of the text. */}
+             drawing is 1480 x 629, 1200 x 600 or 1100 x 935 wide, and 850 x 1360 or 680 x 884 tall, each width giving a whole height; the
+             spacing scale makes md:mt-10 67.5px). At most 720px wide, to keep it to the scale of the text. A drawing
+             with play is marked reveal: the script in Base.astro plays it, as on the homepage. */}
         {hero && (
-          <picture class="block mt-8 md:mt-[68px] w-[270px] min-[360px]:w-[340px] sm:w-[560px] md:w-[640px] lg:w-[720px] max-w-full mx-auto">
+          <picture class:list={['block mt-8 md:mt-[68px] w-[270px] min-[360px]:w-[340px] sm:w-[560px] md:w-[640px] lg:w-[720px] max-w-full mx-auto', hero.wide.play && 'reveal']}>
             <source
               media="(max-width: 639px)"
               srcset={hero.narrow.src}
+              data-play={hero.narrow.play}
+              data-ground={hero.narrow.ground}
               width={hero.narrow.width}
               height={hero.narrow.height}
             />
             <img
               src={hero.wide.src}
+              data-play={hero.wide.play}
+              data-ground={hero.wide.ground}
               alt={hero.alt}
               width={hero.wide.width}
               height={hero.wide.height}
