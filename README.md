@@ -63,10 +63,8 @@ sitemap (configured in [`astro.config.mjs`](astro.config.mjs)).
 Two notes on the files in `public/`:
 
 - The drawings are served as lossless WebP, each in a wide version and one
-  for phones. The homepage drawing has three files per version: the first
-  picture, shown until the animation plays (`-start`), the animation
-  (`-play`), and its last picture, the only one shown with reduced motion or
-  without scripts. A changed drawing takes a new file name, so browsers fetch
+  for phones. The homepage and the article on throughput show the same one.
+  A changed drawing takes a new file name, so browsers fetch
   it instead of a stored copy. The PNG masters are kept in the private source
   repository under `visuals/`, where the version in use is undated and
   superseded versions carry the date they were first published.

@@ -45,22 +45,14 @@ export const ASSETS = {
     height: 630,
   },
   // Homepage drawing after the hero: wide for tablet and desktop, tall for
-  // phones. `start` is the animation's first frame, shown until it plays: the
-  // robots and the workers at equal distances from the middle of the image.
-  // `play` is the animation, swapped in when the visitor has scrolled down to
-  // the ground line of its lower row (Base.astro) and played once, ending on
-  // `src`, the still; a click plays it again. With reduced motion or without
-  // scripts only `src` is shown. `ground` is that line's height in the file as
-  // a share of the file's height (the still's lowest ink row, 782 of 825 and
-  // 845 of 872). All lossless WebP; the
-  // PNG masters and the scene files live in the source repository under
-  // `visuals/`. width/height must match the files (the three are the same
-  // size). A changed drawing takes a new file name, so browsers fetch it
-  // instead of a stored copy.
+  // phones; the article "Safety that does not cost throughput" opens with the
+  // same files. Lossless WebP; the PNG masters live in the source repository
+  // under `visuals/`. width/height must match the files. A changed drawing
+  // takes a new file name, so browsers fetch it instead of a stored copy.
   heroDrawing: {
-    wide: { src: '/humanoid-solid-2.webp', start: '/humanoid-solid-2-start.webp', play: '/humanoid-solid-2-play.webp', ground: 0.949, width: 1100, height: 825 },
-    narrow: { src: '/humanoid-solid-mobile-2.webp', start: '/humanoid-solid-mobile-2-start.webp', play: '/humanoid-solid-mobile-2-play.webp', ground: 0.970, width: 816, height: 872 },
-    alt: 'Two humanoid robots carry boxes toward a worker, one above the other. At the same point, the safety system of each robot trips. The top robot locks, falls toward the worker and drops its box, and the worker steps back. The lower robot takes two braking steps and stands upright with its box, short of the worker. Label: Brakes less, stays upright.',
+    wide: { src: '/brakes-less.webp', width: 1480, height: 629 },
+    narrow: { src: '/brakes-less-mobile-7.webp', width: 850, height: 1190 },
+    alt: 'Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tire marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter.',
   },
   // Square raster logo named as the publisher in Insights post JSON-LD.
   // Raster because search engines do not accept SVG there.
