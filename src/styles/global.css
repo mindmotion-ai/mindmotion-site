@@ -199,15 +199,6 @@
   }
 }
 
-/* Cancels page-gutter on phones so a child (e.g. the homepage diagram)
-   reaches the screen edges; from 640px up the child stays in the column. */
-@utility page-bleed {
-  margin-inline: calc(var(--spacing-gutter) * -1);
-  @variant sm {
-    margin-inline: 0;
-  }
-}
-
 /* Top padding of the first block on every page (PageHeader, page-title
    Sections, posts). */
 @utility page-top {
