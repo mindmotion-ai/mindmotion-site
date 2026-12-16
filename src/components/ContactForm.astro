@@ -9,7 +9,9 @@ import { CONTACT_FORM_ENDPOINT } from '../config.ts';
 const formEndpoint = CONTACT_FORM_ENDPOINT;
 ---
 
-<form id="contact-form" class="space-y-7" novalidate>
+{/* action and method: without scripts the browser itself posts the form to the provider. Without them it would put
+     the visitor's message in the page's address instead of sending it. */}
+<form id="contact-form" action={formEndpoint} method="post" class="space-y-7" novalidate>
   <input
     type="checkbox"
     name="_gotcha"
