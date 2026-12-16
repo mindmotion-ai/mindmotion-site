@@ -117,4 +117,4 @@ The safety software sits between the AI's decisions and the robot's motion, stru
 
 In 1961, safety was a fence the arm could not reach past.
 
-The robots now moving into warehouses, corridors and operating rooms carry no fence with them. The safety software is what takes its place: it travels with the robot, and it holds while the AI keeps changing.
+The robots now moving into warehouses, corridors and operating rooms carry no fence with them. The safety software has to do the job of the fence: travel with the robot, and hold while the AI keeps changing.
