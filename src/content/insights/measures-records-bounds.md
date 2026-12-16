@@ -31,7 +31,7 @@ Runtime safety software operates at the execution boundary between the AI and th
 
 At that boundary, it does three things on every motion throughout the deployment. It measures what is happening. It records what it observes. It bounds the motion inside an envelope that the company deploying the robot has declared.
 
-These three functions are not a feature list. They describe what runtime safety software for AI-driven robots is.
+These three functions are not a feature list. They describe what runtime safety software for AI-driven robots has to do.
 
 Anyone who has to price, approve or sign off a deployment ends up asking the same four things: what sits on either side of the boundary, what each of the three functions means, what the software does and does not do, and what makes it useful when the AI is updated or replaced.
 
