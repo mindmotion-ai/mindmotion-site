@@ -83,7 +83,7 @@ Here the analogy with anti-lock brakes stops. They find the edge of grip by goin
 
 ## Keeping the AI in control
 
-The safety software sits between the AI and the robot. It measures what is happening, and bounds the resulting motion inside what the envelope allows, continuously, while the task runs.
+The safety software we are building sits between the AI and the robot. It measures what is happening, and bounds the resulting motion inside what the envelope allows, continuously, while the task runs.
 
 In the ordinary case the motion is adjusted, not interrupted, and the task continues. The AI stays in control of the task, the way anti-lock brakes keep a driver in control of the car. The brakes never choose where the car goes, and they never take the wheel.
 
