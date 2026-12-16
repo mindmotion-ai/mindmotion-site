@@ -108,7 +108,8 @@ const organizationJsonLd = {
     <slot />
     <script is:inline>
       // A .reveal element fades in when it first comes into view. One that holds [data-play] images (the homepage
-      // drawing) also plays: it shows its still, and when the visitor has scrolled down to the ground line of its
+      // drawing) also plays: it shows its first frame (data-start, put in place before the drawing fades in; without
+      // it, its still), and when the visitor has scrolled down to the ground line of its
       // lower row (data-ground: that line's height as a share of the image's) the animation plays once from its
       // start, ending on its label, the still. Then a click on the drawing plays it again. Each play is
       // given a fresh copy of the animation, made from the file fetched once, so it always starts at its first
@@ -121,6 +122,15 @@ const organizationJsonLd = {
         return src && window.matchMedia(src.media).matches ? src : el.querySelector('img[data-play]');
       }
       function attr(p) { return p.tagName === 'SOURCE' ? 'srcset' : 'src'; }
+      function begin(el) {                                    // shows the first frame, once it has loaded
+        const url = pick(el).dataset.start;
+        if (!url) return Promise.resolve();
+        const frame = new Image();
+        frame.src = url;
+        return frame.decode().then(() => {
+          el.querySelectorAll('[data-start]').forEach((p) => p.setAttribute(attr(p), p.dataset.start));
+        }, () => {});                                         // not loaded: the still stays
+      }
       function play(el) {
         const p = pick(el);
         fetched(p.dataset.play).then((blob) => {
@@ -155,14 +165,18 @@ const organizationJsonLd = {
           });
         }, { threshold: steps, rootMargin: `-${under}px 0px 0px 0px` });
         document.querySelectorAll('.reveal').forEach((el) => {
-          shown.observe(el);
-          if (!still && el.querySelector('[data-play]')) {
-            fetched(pick(el).dataset.play);                  // fetched now, so the first play starts at once
-            const img = el.querySelector('img[data-play]');
-            first.observe(img);                               // the image is watched, not its frame with its padding
-            img.style.cursor = 'pointer';
-            img.addEventListener('click', () => play(el));
+          if (still || !el.querySelector('[data-play]')) {
+            shown.observe(el);
+            return;
           }
+          const img = el.querySelector('img[data-play]');
+          begin(el).then(() => {
+            shown.observe(el);
+            first.observe(img);                               // the image is watched, not its frame with its padding
+            fetched(pick(el).dataset.play);                  // fetched now, so the first play starts at once
+          });
+          img.style.cursor = 'pointer';
+          img.addEventListener('click', () => play(el));
         });
       } else {
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
