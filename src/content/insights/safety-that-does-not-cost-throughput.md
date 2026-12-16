@@ -7,7 +7,7 @@ order: 2
 hero:
   wide: { src: "/brakes-less.webp", width: 1480, height: 629 }
   narrow: { src: "/brakes-less-mobile-7.webp", width: 850, height: 1190 }
-  alt: "Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tyre marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter."
+  alt: "Two cars seen from above after braking at the same line. One with anti-lock brakes left broken tire marks and stopped well short. One with locked wheels left a long solid skid. Label: Brakes less, stops shorter."
 tags:
   - how-it-works
   - throughput
@@ -43,7 +43,7 @@ That cost is not the price of safety. It is the price of AI decisions that canno
 
 For most of the history of industrial robots, the rule for working around one was a fence. Inside it the robot ran at full speed. Outside it people were safe because they could not reach the robot at all.
 
-When someone had to be inside, to teach or verify a program, the robot was held to a crawl: 250 millimetres per second at the tool. That figure is written into the international robot safety standard, and into the American standard before it. One number, chosen in advance, for every situation a person might turn out to be in.
+When someone had to be inside, to teach or verify a program, the robot was held to a crawl: 250 millimeters per second at the tool. That figure is written into the international robot safety standard, and into the American standard before it. One number, chosen in advance, for every situation a person might turn out to be in.
 
 In 2016, ISO/TS 15066 set out what a robot sharing space with people actually has to respect.
 
