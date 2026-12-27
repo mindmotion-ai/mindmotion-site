@@ -1,20 +1,6 @@
 ---
-import { MEET_URL as DESTINATION } from '../config.ts';
+import Redirect from '../layouts/Redirect.astro';
+import { MEET_URL } from '../config.ts';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="refresh" content={`0; url=${DESTINATION}`} />
-    <link rel="canonical" href={DESTINATION} />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Redirecting…</title>
-    <script is:inline define:vars={{ DESTINATION }}>
-      window.location.replace(DESTINATION);
-    </script>
-  </head>
-  <body>
-    <p>Redirecting to <a href={DESTINATION}>{DESTINATION}</a>…</p>
-  </body>
-</html>
+<Redirect destination={MEET_URL} />

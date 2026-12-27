@@ -53,7 +53,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (!INSIGHTS_ENABLED && page.includes('/insights')) return false;
-        if (page.endsWith('/meet') || page.endsWith('/meet/')) return false;
+        if (/\/(meet|test-run)\/?$/.test(page)) return false;
         return true;
       },
     }),
