@@ -130,11 +130,6 @@ export const MEET_PUBLIC_URL = `${SITE.url}/meet`;
 // use MEET_PUBLIC_URL, which stays stable.
 export const MEET_URL = 'https://calendar.app.google/8Vjtfws4QqJhLiEt6';
 
-// Public address of the test-run video, and the video that it opens. External
-// links use /test-run, which stays the same; change TEST_RUN_URL when the
-// video is replaced or moves. The page is marked noindex.
-export const TEST_RUN_URL = 'https://youtu.be/HtUTvrrpups';
-
 // Contact form endpoint. The Formspree form ID is in the URL.
 // Update this if the form provider or form ID changes. The contact form
 // notification recipient (the inbox that receives submissions) is

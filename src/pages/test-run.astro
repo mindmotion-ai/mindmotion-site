@@ -1,6 +1,31 @@
 ---
-import Redirect from '../layouts/Redirect.astro';
-import { TEST_RUN_URL } from '../config.ts';
+// One file over the whole window. No page links here, and the page is kept
+// out of search results and the sitemap. A changed file takes a new name, so
+// browsers fetch it instead of a stored copy; the address stays the same.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config.ts';
 ---
 
-<Redirect destination={TEST_RUN_URL} />
+<Base title={SITE.legalName} noindex>
+  <main id="main">
+    <video
+      src="/713aaec39e7f0893.mp4"
+      aria-label="Video without sound"
+      controls
+      autoplay
+      muted
+      playsinline></video>
+  </main>
+</Base>
+
+<style>
+  /* The whole picture is always in view; where the window has another shape,
+     the rest takes the grey of the picture, so no edge shows. */
+  video {
+    display: block;
+    width: 100%;
+    height: 100svh;
+    object-fit: contain;
+    background: #f4f4f4;
+  }
+</style>
