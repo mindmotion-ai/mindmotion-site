@@ -41,10 +41,10 @@ const whyNowPost = sectionPost(SECTION_POSTS.whyNow);
   <main id="main">
     <Hero />
 
-    <!-- The headline's metaphor, met on the first scroll: on wider screens the spacer starts it just below the first screen; on phones the first screen ends on the start of its tire marks, above the first car (the style below). It fades in like the sections. -->
+    <!-- The headline's metaphor, met on the first scroll: on wider screens the spacer starts it just below the first screen; on phones it starts just below the first screen, so it comes into view as the visitor scrolls, and stands 8px right of the middle (the style below). It fades in like the sections. -->
     <div class="drawing-band reveal page-gutter sm:-mt-[54px] pb-[88px] sm:pb-[20px] md:mt-0 md:pb-[128px]">
       <div class="hidden md:block md:min-h-[calc(25vh_-_102px)]" aria-hidden="true"></div>
-      <picture class="block w-[270px] min-[360px]:w-[340px] sm:w-[640px] lg:w-[880px] xl:w-[1040px] max-w-full mx-auto">
+      <picture class="block relative max-sm:left-[8px] w-[270px] min-[360px]:w-[340px] sm:w-[640px] lg:w-[880px] xl:w-[1040px] max-w-full mx-auto">
         <source
           media="(max-width: 639px)"
           srcset={ASSETS.heroDrawing.narrow.src}
@@ -110,13 +110,13 @@ const whyNowPost = sectionPost(SECTION_POSTS.whyNow);
 </Base>
 
 <style>
-  /* Phones (the tall drawing, under 640px): the first screen, with the browser's bars shown (100svh), ends
-     124px (about 2 cm) below the drawing's top, on the tire marks and above the first car. The drawing's top is
-     the menu bar (99px; 108px where the name wraps, under 360px) plus the hero (65vh) plus this margin. */
+  /* Phones (the tall drawing, under 640px): the drawing's top stands 16px below the first screen, with the
+     browser's bars shown (100svh), so the first screen shows the hero alone. The drawing's top is the menu bar
+     (99px; 108px where the name wraps, under 360px) plus the hero (65vh) plus this margin. */
   @media (max-width: 639px) {
-    .drawing-band { margin-top: calc(100svh - 65vh - 99px - 124px); }
+    .drawing-band { margin-top: calc(100svh - 65vh - 99px + 16px); }
   }
   @media (max-width: 359px) {
-    .drawing-band { margin-top: calc(100svh - 65vh - 108px - 124px); }
+    .drawing-band { margin-top: calc(100svh - 65vh - 108px + 16px); }
   }
 </style>
